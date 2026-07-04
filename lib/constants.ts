@@ -20,7 +20,7 @@ export const brands: Brand[] = [
     name: 'HealthKart',
     description: 'Health and Wellness',
     color: '#1a1a1a',
-    logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-w8nksBEtXtgPqcNrfPt457pFzhk1K8.png', // Add your HealthKart logo URL here
+    logo: '/uploads/brand-a/healthkart_logo.png', // Add your HealthKart logo URL here
   },
   {
     id: 'brand-b',
