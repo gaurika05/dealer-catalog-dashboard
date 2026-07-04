@@ -2,12 +2,13 @@
 
 import { useState, useRef } from 'react'
 import { CatalogFile } from '@/lib/constants'
-import { FileText, Sheet, Images } from 'lucide-react'
+import { FileText, Sheet, Images, Download, Eye } from 'lucide-react'
 import { useEditor } from '@/lib/context/EditorContext'
 
 interface FilePreviewCardProps {
   file: CatalogFile
   onFileUpload?: (file: File) => void
+  uploadedUrl?: string
 }
 
 export function FilePreviewCard({ file, onFileUpload }: FilePreviewCardProps) {
@@ -93,17 +94,40 @@ export function FilePreviewCard({ file, onFileUpload }: FilePreviewCardProps) {
     }
   }
 
+  const hasFile = file.url || uploadedUrl
+
+  const handleViewFile = () => {
+    const fileUrl = uploadedUrl || file.url
+    if (fileUrl) {
+      window.open(fileUrl, '_blank')
+    }
+  }
+
+  const handleDownloadFile = () => {
+    const fileUrl = uploadedUrl || file.url
+    if (fileUrl) {
+      const a = document.createElement('a')
+      a.href = fileUrl
+      a.download = file.name || 'download'
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    }
+  }
+
   return (
     <div
-      className={`group relative h-48 overflow-hidden rounded-lg border-2 border-dashed transition-all duration-300 ${
-        isDragging
-          ? 'border-foreground/50 bg-foreground/5'
-          : 'border-border/40 hover:border-foreground/30'
-      } ${isEditorMode ? 'cursor-pointer hover:bg-foreground/2' : ''}`}
+      className={`group relative h-48 overflow-hidden rounded-lg border-2 transition-all duration-300 ${
+        hasFile
+          ? 'border-foreground/20 bg-card'
+          : isDragging
+            ? 'border-foreground/50 border-solid bg-foreground/5'
+            : 'border-dashed border-border/40 hover:border-foreground/30'
+      } ${isEditorMode && !hasFile ? 'cursor-pointer hover:bg-foreground/2' : ''}`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      onClick={() => isEditorMode && fileInputRef.current?.click()}
+      onClick={() => isEditorMode && !hasFile && fileInputRef.current?.click()}
     >
       {/* Background */}
       <div className="absolute inset-0 bg-card" />
@@ -111,7 +135,11 @@ export function FilePreviewCard({ file, onFileUpload }: FilePreviewCardProps) {
       {/* Content */}
       <div className="relative flex h-full flex-col items-center justify-center gap-3 p-4">
         {/* Icon */}
-        <div className="text-foreground/40 transition-colors duration-300 group-hover:text-foreground/60">
+        <div className={`transition-colors duration-300 ${
+          hasFile 
+            ? 'text-foreground/60' 
+            : 'text-foreground/40 group-hover:text-foreground/60'
+        }`}>
           {getIcon()}
         </div>
 
@@ -136,18 +164,31 @@ export function FilePreviewCard({ file, onFileUpload }: FilePreviewCardProps) {
           </div>
         )}
 
-        {/* Upload hint (editor mode) */}
-        {isEditorMode && !isUploading && (
+        {/* File uploaded - show buttons */}
+        {hasFile && !isUploading && (
+          <div className="flex gap-2">
+            <button
+              onClick={handleViewFile}
+              className="flex items-center gap-1 rounded-md bg-foreground/10 px-3 py-1 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
+            >
+              <Eye className="h-3 w-3" />
+              View
+            </button>
+            <button
+              onClick={handleDownloadFile}
+              className="flex items-center gap-1 rounded-md bg-foreground/10 px-3 py-1 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
+            >
+              <Download className="h-3 w-3" />
+              Download
+            </button>
+          </div>
+        )}
+
+        {/* Upload hint (editor mode, no file) */}
+        {isEditorMode && !hasFile && !isUploading && (
           <p className="text-xs text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             Drag & drop or click to upload
           </p>
-        )}
-
-        {/* File status badge (view mode) */}
-        {!isEditorMode && file.url && (
-          <div className="mt-2 rounded-full bg-green-100/50 px-2 py-1 text-xs text-green-700 dark:bg-green-950/30 dark:text-green-400">
-            Ready
-          </div>
         )}
       </div>
 

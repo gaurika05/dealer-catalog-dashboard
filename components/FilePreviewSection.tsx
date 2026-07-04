@@ -6,11 +6,13 @@ import { FilePreviewCard } from './FilePreviewCard'
 interface FilePreviewSectionProps {
   files: CatalogFile[]
   onFileUpload?: (fileId: string, file: File) => void
+  uploadedUrls?: Record<string, string>
 }
 
 export function FilePreviewSection({
   files,
   onFileUpload,
+  uploadedUrls = {},
 }: FilePreviewSectionProps) {
   return (
     <div className="space-y-4">
@@ -26,6 +28,7 @@ export function FilePreviewSection({
           <FilePreviewCard
             key={file.id}
             file={file}
+            uploadedUrl={uploadedUrls[file.id]}
             onFileUpload={
               onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
             }

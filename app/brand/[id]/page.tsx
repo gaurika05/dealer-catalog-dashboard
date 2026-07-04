@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
 import { brands, defaultFiles, CatalogFile } from '@/lib/constants'
 import { BrandHeader } from '@/components/BrandHeader'
@@ -9,9 +9,26 @@ import { FilePreviewSection } from '@/components/FilePreviewSection'
 export default function BrandPage() {
   const params = useParams()
   const brandId = params.id as string
+  const [files, setFiles] = useState<CatalogFile[]>([])
+  const [uploadedUrls, setUploadedUrls] = useState<Record<string, string>>({})
+
+  // Initialize files from localStorage on mount
+  useEffect(() => {
+    const defaultBrandFiles = defaultFiles[brandId] || []
+    setFiles(defaultBrandFiles)
+
+    // Load persisted file URLs from localStorage
+    const storedUrls = localStorage.getItem(`catalog-files-${brandId}`)
+    if (storedUrls) {
+      try {
+        setUploadedUrls(JSON.parse(storedUrls))
+      } catch (e) {
+        console.error('Failed to parse stored URLs:', e)
+      }
+    }
+  }, [brandId])
 
   const brand = brands.find((b) => b.id === brandId)
-  const [files, setFiles] = useState<CatalogFile[]>(defaultFiles[brandId] || [])
 
   if (!brand) {
     return (
@@ -29,12 +46,25 @@ export default function BrandPage() {
   }
 
   const handleFileUpload = (fileId: string, file: File) => {
+    const objectUrl = URL.createObjectURL(file)
+    
+    // Update state
+    setUploadedUrls((prev) => {
+      const updated = {
+        ...prev,
+        [fileId]: objectUrl,
+      }
+      // Persist to localStorage
+      localStorage.setItem(`catalog-files-${brandId}`, JSON.stringify(updated))
+      return updated
+    })
+
     setFiles((prevFiles) =>
       prevFiles.map((f) =>
         f.id === fileId
           ? {
               ...f,
-              url: URL.createObjectURL(file),
+              url: objectUrl,
               name: file.name || f.name,
             }
           : f
@@ -49,7 +79,11 @@ export default function BrandPage() {
 
       {/* Content section */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <FilePreviewSection files={files} onFileUpload={handleFileUpload} />
+        <FilePreviewSection 
+          files={files} 
+          onFileUpload={handleFileUpload}
+          uploadedUrls={uploadedUrls}
+        />
       </section>
 
       {/* Info section */}
