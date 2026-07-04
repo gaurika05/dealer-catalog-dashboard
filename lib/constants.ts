@@ -47,18 +47,21 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-a',
       type: 'pdf',
       name: 'Official PDF Catalog',
+      url: '/uploads/brand-a/catalog.pdf', // Add your PDF file here
     },
     {
       id: 'excel-a',
       brandId: 'brand-a',
       type: 'excel',
       name: 'Specifications Excel Sheet',
+      url: '/uploads/brand-a/specs.xlsx', // Add your Excel file here
     },
     {
       id: 'gallery-a',
       brandId: 'brand-a',
       type: 'gallery',
       name: 'Product Image Gallery',
+      url: '/uploads/brand-a/gallery.zip', // Add your gallery/images here
     },
   ],
   'brand-b': [
@@ -67,18 +70,21 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-b',
       type: 'pdf',
       name: 'Official PDF Catalog',
+      url: '/uploads/brand-b/catalog.pdf',
     },
     {
       id: 'excel-b',
       brandId: 'brand-b',
       type: 'excel',
       name: 'Specifications Excel Sheet',
+      url: '/uploads/brand-b/specs.xlsx',
     },
     {
       id: 'gallery-b',
       brandId: 'brand-b',
       type: 'gallery',
       name: 'Product Image Gallery',
+      url: '/uploads/brand-b/gallery.zip',
     },
   ],
   'brand-c': [
@@ -87,18 +93,21 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-c',
       type: 'pdf',
       name: 'Official PDF Catalog',
+      url: '/uploads/brand-c/catalog.pdf',
     },
     {
       id: 'excel-c',
       brandId: 'brand-c',
       type: 'excel',
       name: 'Specifications Excel Sheet',
+      url: '/uploads/brand-c/specs.xlsx',
     },
     {
       id: 'gallery-c',
       brandId: 'brand-c',
       type: 'gallery',
       name: 'Product Image Gallery',
+      url: '/uploads/brand-c/gallery.zip',
     },
   ],
   'brand-d': [
@@ -107,18 +116,21 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-d',
       type: 'pdf',
       name: 'Official PDF Catalog',
+      url: '/uploads/brand-d/catalog.pdf',
     },
     {
       id: 'excel-d',
       brandId: 'brand-d',
       type: 'excel',
       name: 'Specifications Excel Sheet',
+      url: '/uploads/brand-d/specs.xlsx',
     },
     {
       id: 'gallery-d',
       brandId: 'brand-d',
       type: 'gallery',
       name: 'Product Image Gallery',
+      url: '/uploads/brand-d/gallery.zip',
     },
   ],
 }
