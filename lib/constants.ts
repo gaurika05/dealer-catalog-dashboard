@@ -47,8 +47,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-a-1',
       brandId: 'brand-a',
       type: 'pdf',
-      name: '2024 Product Catalog',
-      url: '/uploads/brand-a/catalog-2024.pdf',
+      name: 'HealthKart Catalogue.pdf',
+      url: '/uploads/brand-a/HealthKart Catalogue.pdf',
     },
     // Uncomment to add more PDFs:
     // {
@@ -105,8 +105,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-b-1',
       brandId: 'brand-b',
       type: 'pdf',
-      name: '2024 Product Catalog',
-      url: '/uploads/brand-b/catalog-2024.pdf',
+      name: 'Retail Catalogue (7).pdf',
+      url: '/uploads/brand-b/Retail Catalogue (7).pdf',
     },
     {
       id: 'excel-b-1',
@@ -128,8 +128,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-c-1',
       brandId: 'brand-c',
       type: 'pdf',
-      name: '2024 Product Catalog',
-      url: '/uploads/brand-c/catalog-2024.pdf',
+      name: 'OTC_CATALOGUE price updated_compressed.pdf',
+      url: '/uploads/brand-c/OTC_CATALOGUE price updated_compressed.pdf',
     },
     {
       id: 'excel-c-1',
@@ -151,8 +151,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-d-1',
       brandId: 'brand-d',
       type: 'pdf',
-      name: '2024 Product Catalog',
-      url: '/uploads/brand-d/catalog-2024.pdf',
+      name: 'Mustela- Catalogue.pdf',
+      url: '/uploads/brand-d/Mustela- Catalogue.pdf',
     },
     {
       id: 'excel-d-1',
