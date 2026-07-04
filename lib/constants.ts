@@ -3,6 +3,7 @@ export interface Brand {
   name: string
   description: string
   color: string
+  logo?: string // Optional logo URL (if not provided, colored box will be used as fallback)
 }
 
 export interface CatalogFile {
@@ -19,24 +20,28 @@ export const brands: Brand[] = [
     name: 'HealthKart',
     description: 'Health and Wellness',
     color: '#1a1a1a',
+    logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-w8nksBEtXtgPqcNrfPt457pFzhk1K8.png', // Add your HealthKart logo URL here
   },
   {
     id: 'brand-b',
     name: 'Plix',
     description: 'Beauty and Wellness',
     color: '#2c3e50',
+    logo: '/uploads/brand-b/logo.png', // Add your Plix logo URL here
   },
   {
     id: 'brand-c',
     name: 'Fast&Up and Chic Nutrix',
     description: 'Beauty and Wellness',
     color: '#34495e',
+    logo: '/uploads/brand-c/logo.png', // Add your Fast&Up logo URL here
   },
   {
     id: 'brand-d',
     name: 'Mustela',
     description: 'Beauty Cosmetics',
     color: '#1f3a93',
+    logo: '/uploads/brand-d/logo.png', // Add your Mustela logo URL here
   },
 ]
 

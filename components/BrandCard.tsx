@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { Brand } from '@/lib/constants'
 
 interface BrandCardProps {
@@ -21,10 +22,29 @@ export function BrandCard({ brand }: BrandCardProps) {
         <div className="relative flex h-full flex-col justify-between">
           {/* Header */}
           <div className="space-y-3">
-            <div
-              className="h-12 w-12 rounded-lg opacity-80 transition-opacity duration-300 group-hover:opacity-100"
-              style={{ backgroundColor: brand.color }}
-            />
+            {/* Logo or fallback colored box */}
+            <div className="relative h-16 w-16 overflow-hidden rounded-lg opacity-80 transition-opacity duration-300 group-hover:opacity-100">
+              {brand.logo ? (
+                <Image
+                  src={brand.logo}
+                  alt={`${brand.name} logo`}
+                  fill
+                  className="object-contain p-1"
+                  onError={(e) => {
+                    // Fallback to colored box if image fails to load
+                    const element = e.target as HTMLImageElement
+                    element.style.display = 'none'
+                  }}
+                />
+              ) : null}
+              {/* Fallback colored box if no logo or image fails */}
+              {!brand.logo && (
+                <div
+                  className="h-full w-full"
+                  style={{ backgroundColor: brand.color }}
+                />
+              )}
+            </div>
             <div>
               <h3 className="text-2xl font-light tracking-tight md:text-2xl lg:text-3xl">
                 {brand.name}
