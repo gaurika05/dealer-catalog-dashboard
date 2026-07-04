@@ -9,13 +9,46 @@ interface FilePreviewSectionProps {
   uploadedUrls?: Record<string, string>
 }
 
+const FILE_TYPE_INFO: Record<string, { label: string; description: string }> =
+  {
+    pdf: {
+      label: 'PDF Catalogs',
+      description: 'Product catalogs, brochures, and documentation',
+    },
+    excel: {
+      label: 'Excel Specifications',
+      description: 'Technical specs, pricing, and detailed information',
+    },
+    gallery: {
+      label: 'Image Galleries',
+      description: 'Product photos, lifestyle images, and visual assets',
+    },
+  }
+
 export function FilePreviewSection({
   files,
   onFileUpload,
   uploadedUrls = {},
 }: FilePreviewSectionProps) {
+  // Group files by type
+  const groupedFiles = files.reduce(
+    (acc, file) => {
+      if (!acc[file.type]) {
+        acc[file.type] = []
+      }
+      acc[file.type].push(file)
+      return acc
+    },
+    {} as Record<string, CatalogFile[]>
+  )
+
+  // Sort file types for consistent display
+  const sortedTypes = (['pdf', 'excel', 'gallery'] as const).filter(
+    (type) => groupedFiles[type]
+  )
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-8">
       <div>
         <h2 className="text-lg font-light tracking-tight">Resources</h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -23,18 +56,36 @@ export function FilePreviewSection({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {files.map((file) => (
-          <FilePreviewCard
-            key={file.id}
-            file={file}
-            uploadedUrl={uploadedUrls[file.id]}
-            onFileUpload={
-              onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
-            }
-          />
-        ))}
-      </div>
+      {sortedTypes.map((fileType) => {
+        const typeFiles = groupedFiles[fileType]
+        const typeInfo = FILE_TYPE_INFO[fileType]
+
+        return (
+          <div key={fileType} className="space-y-3">
+            <div className="border-b border-border/40 pb-3">
+              <h3 className="text-base font-light tracking-tight">
+                {typeInfo.label}
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {typeInfo.description}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {typeFiles.map((file) => (
+                <FilePreviewCard
+                  key={file.id}
+                  file={file}
+                  uploadedUrl={uploadedUrls[file.id]}
+                  onFileUpload={
+                    onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
+                  }
+                />
+              ))}
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 }

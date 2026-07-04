@@ -42,94 +42,130 @@ export const brands: Brand[] = [
 
 export const defaultFiles: Record<string, CatalogFile[]> = {
   'brand-a': [
+    // PDF Catalogs - Add multiple PDFs by increasing the number in id (pdf-a-1, pdf-a-2, etc.)
     {
-      id: 'pdf-a',
+      id: 'pdf-a-1',
       brandId: 'brand-a',
       type: 'pdf',
-      name: 'Official PDF Catalog',
-      url: '/uploads/brand-a/catalog.pdf', // Add your PDF file here
+      name: '2024 Product Catalog',
+      url: '/uploads/brand-a/catalog-2024.pdf',
     },
+    // Uncomment to add more PDFs:
+    // {
+    //   id: 'pdf-a-2',
+    //   brandId: 'brand-a',
+    //   type: 'pdf',
+    //   name: '2023 Product Catalog',
+    //   url: '/uploads/brand-a/catalog-2023.pdf',
+    // },
+    // {
+    //   id: 'pdf-a-3',
+    //   brandId: 'brand-a',
+    //   type: 'pdf',
+    //   name: 'Price List',
+    //   url: '/uploads/brand-a/price-list.pdf',
+    // },
+
+    // Excel Specifications - Add multiple Excel files
     {
-      id: 'excel-a',
+      id: 'excel-a-1',
       brandId: 'brand-a',
       type: 'excel',
-      name: 'Specifications Excel Sheet',
-      url: '/uploads/brand-a/specs.xlsx', // Add your Excel file here
+      name: 'Product Specifications',
+      url: '/uploads/brand-a/specs.xlsx',
     },
+    // Uncomment to add more Excel files:
+    // {
+    //   id: 'excel-a-2',
+    //   brandId: 'brand-a',
+    //   type: 'excel',
+    //   name: 'Pricing Sheet',
+    //   url: '/uploads/brand-a/pricing.xlsx',
+    // },
+
+    // Image Gallery - Add multiple image files/galleries
     {
-      id: 'gallery-a',
+      id: 'gallery-a-1',
       brandId: 'brand-a',
       type: 'gallery',
-      name: 'Product Image Gallery',
-      url: '/uploads/brand-a/gallery.zip', // Add your gallery/images here
+      name: 'Product Images',
+      url: '/uploads/brand-a/gallery.zip',
     },
+    // Uncomment to add more image files:
+    // {
+    //   id: 'gallery-a-2',
+    //   brandId: 'brand-a',
+    //   type: 'gallery',
+    //   name: 'Lifestyle Photos',
+    //   url: '/uploads/brand-a/lifestyle.zip',
+    // },
   ],
   'brand-b': [
     {
-      id: 'pdf-b',
+      id: 'pdf-b-1',
       brandId: 'brand-b',
       type: 'pdf',
-      name: 'Official PDF Catalog',
-      url: '/uploads/brand-b/catalog.pdf',
+      name: '2024 Product Catalog',
+      url: '/uploads/brand-b/catalog-2024.pdf',
     },
     {
-      id: 'excel-b',
+      id: 'excel-b-1',
       brandId: 'brand-b',
       type: 'excel',
-      name: 'Specifications Excel Sheet',
+      name: 'Product Specifications',
       url: '/uploads/brand-b/specs.xlsx',
     },
     {
-      id: 'gallery-b',
+      id: 'gallery-b-1',
       brandId: 'brand-b',
       type: 'gallery',
-      name: 'Product Image Gallery',
+      name: 'Product Images',
       url: '/uploads/brand-b/gallery.zip',
     },
   ],
   'brand-c': [
     {
-      id: 'pdf-c',
+      id: 'pdf-c-1',
       brandId: 'brand-c',
       type: 'pdf',
-      name: 'Official PDF Catalog',
-      url: '/uploads/brand-c/catalog.pdf',
+      name: '2024 Product Catalog',
+      url: '/uploads/brand-c/catalog-2024.pdf',
     },
     {
-      id: 'excel-c',
+      id: 'excel-c-1',
       brandId: 'brand-c',
       type: 'excel',
-      name: 'Specifications Excel Sheet',
+      name: 'Product Specifications',
       url: '/uploads/brand-c/specs.xlsx',
     },
     {
-      id: 'gallery-c',
+      id: 'gallery-c-1',
       brandId: 'brand-c',
       type: 'gallery',
-      name: 'Product Image Gallery',
+      name: 'Product Images',
       url: '/uploads/brand-c/gallery.zip',
     },
   ],
   'brand-d': [
     {
-      id: 'pdf-d',
+      id: 'pdf-d-1',
       brandId: 'brand-d',
       type: 'pdf',
-      name: 'Official PDF Catalog',
-      url: '/uploads/brand-d/catalog.pdf',
+      name: '2024 Product Catalog',
+      url: '/uploads/brand-d/catalog-2024.pdf',
     },
     {
-      id: 'excel-d',
+      id: 'excel-d-1',
       brandId: 'brand-d',
       type: 'excel',
-      name: 'Specifications Excel Sheet',
+      name: 'Product Specifications',
       url: '/uploads/brand-d/specs.xlsx',
     },
     {
-      id: 'gallery-d',
+      id: 'gallery-d-1',
       brandId: 'brand-d',
       type: 'gallery',
-      name: 'Product Image Gallery',
+      name: 'Product Images',
       url: '/uploads/brand-d/gallery.zip',
     },
   ],
