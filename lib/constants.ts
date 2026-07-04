@@ -16,26 +16,26 @@ export interface CatalogFile {
 export const brands: Brand[] = [
   {
     id: 'brand-a',
-    name: 'Luxury Motors',
-    description: 'Premium automotive excellence',
+    name: 'HealthKart',
+    description: 'Health and Wellness',
     color: '#1a1a1a',
   },
   {
     id: 'brand-b',
-    name: 'Elite Drive',
-    description: 'Performance and sophistication',
+    name: 'Plix',
+    description: 'Beauty and Wellness',
     color: '#2c3e50',
   },
   {
     id: 'brand-c',
-    name: 'Pinnacle Auto',
-    description: 'Innovation meets heritage',
+    name: 'Fast&Up and Chic Nutrix',
+    description: 'Beauty and Wellness',
     color: '#34495e',
   },
   {
     id: 'brand-d',
-    name: 'Velocity',
-    description: 'Speed and precision engineered',
+    name: 'Mustela',
+    description: 'Beauty Cosmetics',
     color: '#1f3a93',
   },
 ]
