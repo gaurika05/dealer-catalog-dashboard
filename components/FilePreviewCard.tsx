@@ -11,7 +11,7 @@ interface FilePreviewCardProps {
   uploadedUrl?: string
 }
 
-export function FilePreviewCard({ file, onFileUpload }: FilePreviewCardProps) {
+export function FilePreviewCard({ file, onFileUpload, uploadedUrl }: FilePreviewCardProps) {
   const { isEditorMode } = useEditor()
   const [isDragging, setIsDragging] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
