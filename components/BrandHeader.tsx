@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { Brand } from '@/lib/constants'
 import { ChevronLeft } from 'lucide-react'
 
@@ -23,11 +24,28 @@ export function BrandHeader({ brand }: BrandHeaderProps) {
 
         {/* Brand info */}
         <div className="flex items-start gap-6">
-          {/* Brand icon */}
-          <div
-            className="hidden h-20 w-20 flex-shrink-0 rounded-xl opacity-80 sm:block"
-            style={{ backgroundColor: brand.color }}
-          />
+          {/* Brand logo or fallback colored box */}
+          <div className="relative hidden h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl opacity-80 sm:block">
+            {brand.logo ? (
+              <Image
+                src={brand.logo}
+                alt={`${brand.name} logo`}
+                fill
+                className="object-contain p-2"
+                onError={(e) => {
+                  const element = e.target as HTMLImageElement
+                  element.style.display = 'none'
+                }}
+              />
+            ) : null}
+            {/* Fallback colored box */}
+            {!brand.logo && (
+              <div
+                className="h-full w-full"
+                style={{ backgroundColor: brand.color }}
+              />
+            )}
+          </div>
 
           {/* Brand details */}
           <div className="flex-1">
