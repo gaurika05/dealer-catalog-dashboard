@@ -27,21 +27,21 @@ export const brands: Brand[] = [
     name: 'Plix',
     description: 'Beauty and Wellness',
     color: '#2c3e50',
-    logo: '/uploads/brand-b/logo.png', // Add your Plix logo URL here
+    logo: '/uploads/brand-b/plix_logo.png', // Add your Plix logo URL here
   },
   {
     id: 'brand-c',
     name: 'Fast&Up and Chic Nutrix',
     description: 'Beauty and Wellness',
     color: '#34495e',
-    logo: '/uploads/brand-c/logo.png', // Add your Fast&Up logo URL here
+    logo: '/uploads/brand-c/fast_up_logo.webp', // Add your Fast&Up logo URL here
   },
   {
     id: 'brand-d',
     name: 'Mustela',
     description: 'Beauty Cosmetics',
     color: '#1f3a93',
-    logo: '/uploads/brand-d/logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-d/mustela_logo.png', // Add your Mustela logo URL here
   },
 ]
 
