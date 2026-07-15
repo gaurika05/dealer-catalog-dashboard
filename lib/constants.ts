@@ -242,7 +242,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'excel-e-1',
       brandId: 'brand-e',
       type: 'excel',
-      name: 'Product Specifications',
+      name: 'New Catalog 2026.xlsx',
       url: '/uploads/brand-e/New Catalog 2026.xlsx',
     },
     {
