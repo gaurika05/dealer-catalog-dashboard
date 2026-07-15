@@ -83,7 +83,7 @@ export const brands: Brand[] = [
     name: 'Pigeon',
     description: 'Baby and Adult Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-j/pigeon_logo.png',
+    logo: '/uploads/brand-j/pigeon_logo.jpg',
   },
   {
     id: 'brand-k',
@@ -99,12 +99,33 @@ export const brands: Brand[] = [
     color: '#1f3a93',
     logo: '/uploads/brand-l/mother_sparsh_logo.jpg', // Add your Mustela logo URL here
   },
-    {
+  {
     id: 'brand-m',
     name: 'Minimalist',
     description: 'Derma Care',
     color: '#1f3a93',
     logo: '/uploads/brand-m/minimalist_logo.png', // Add your Mustela logo URL here
+  },
+  {
+    id: 'brand-n',
+    name: 'VLCC',
+    description: 'Beauty Wellness',
+    color: '#1f3a93',
+    logo: '/uploads/brand-n/vlcc_logo.png', // Add your Mustela logo URL here
+  },
+  {
+    id: 'brand-o',
+    name: 'Philips Avent',
+    description: 'Baby Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-n/philips_avent_logo.png', // Add your Mustela logo URL here
+  },
+  {
+    id: 'brand-p',
+    name: '',
+    description: 'Baby Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-n/chicco_logo.png', // Add your Mustela logo URL here
   }
 ]
 
@@ -449,6 +470,110 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       type: 'gallery',
       name: 'Product Images',
       url: '/uploads/brand-m/gallery.zip',
+    },
+  ],
+    'brand-n': [
+    {
+      id: 'pdf-n-1',
+      brandId: 'brand-n',
+      type: 'pdf',
+      name: 'Sales Presenter - Final-2022-cc.pdf',
+      url: '/uploads/brand-n/Sales Presenter - Final-2022-cc.pdf',
+    },
+    {
+      id: 'excel-n-1',
+      brandId: 'brand-n',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-n/specs.xlsx',
+    },
+    {
+      id: 'gallery-n-1',
+      brandId: 'brand-n',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-n/gallery.zip',
+    },
+  ],
+    'brand-o': [
+    {
+      id: 'pdf-o-1',
+      brandId: 'brand-o',
+      type: 'pdf',
+      name: 'Avent Catalogue-compressed.pdf',
+      url: '/uploads/brand-o/Avent Catalogue-compressed.pdf',
+    },
+    {
+      id: 'excel-o-1',
+      brandId: 'brand-o',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-o/specs.xlsx',
+    },
+    {
+      id: 'gallery-o-1',
+      brandId: 'brand-o',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-o/gallery.zip',
+    },
+  ],
+    'brand-p': [
+    {
+      id: 'pdf-p-1',
+      brandId: 'brand-p',
+      type: 'pdf',
+      name: 'NSA PDF.pdf',
+      url: '/uploads/brand-p/NSA PDF.pdf',
+    },
+    {
+      id: 'pdf-p-2',
+      brandId: 'brand-p',
+      type: 'pdf',
+      name: 'New Doc 01-06-2025 13.52.pdf',
+      url: '/uploads/brand-p/New Doc 01-06-2025 13.52.pdf',
+    },
+    {
+      id: 'excel-p-1',
+      brandId: 'brand-p',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-p/specs.xlsx',
+    },
+    {
+      id: 'gallery-p-1',
+      brandId: 'brand-p',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-p/WhatsApp Image 2026-01-10 at 20.39.19 (2).jpeg',
+    },
+    {
+      id: 'gallery-p-2',
+      brandId: 'brand-p',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-p/WhatsApp Image 2026-01-10 at 20.39.19.jpeg',
+    },
+    {
+      id: 'gallery-p-3',
+      brandId: 'brand-p',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-p/WhatsApp Image 2026-01-10 at 20.39.20 (1).jpeg',
+    },
+    {
+      id: 'gallery-p-4',
+      brandId: 'brand-p',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-p/WhatsApp Image 2026-01-10 at 20.39.20 (2).jpeg',
+    },
+    {
+      id: 'gallery-p-5',
+      brandId: 'brand-p',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-p/WhatsApp Image 2026-01-10 at 20.39.20.jpeg',
     },
   ]
 }
