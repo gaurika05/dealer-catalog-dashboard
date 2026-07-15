@@ -469,7 +469,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-f',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-f/WhatsApp Image 2026-07-15 at 21.55.52 (3).jpeg,
+      url: '/uploads/brand-f/WhatsApp Image 2026-07-15 at 21.55.52 (3).jpeg',
     },
     {
       id: 'gallery-f-24',
