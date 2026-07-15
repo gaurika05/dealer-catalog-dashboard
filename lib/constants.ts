@@ -66,10 +66,10 @@ export const brands: Brand[] = [
   },
   {
     id: 'brand-h',
-    name: 'Kriiddaank',
-    description: 'Disney Toys',
+    name: 'Skillmatics',
+    description: 'STEM Toys',
     color: '#1f3a93',
-    logo: '/uploads/brand-h/kriiddaank_logo.png', 
+    logo: '/uploads/brand-h/skillmatics_logo.png', 
   },
   {
     id: 'brand-i',
@@ -77,28 +77,35 @@ export const brands: Brand[] = [
     description: 'Baby Care',
     color: '#1f3a93',
     logo: '/uploads/brand-i/luvlap_logo.png', 
-  }
-  // {
-  //   id: 'brand-j',
-  //   name: '',
-  //   description: 'Beauty Cosmetics',
-  //   color: '#1f3a93',
-  //   logo: '/uploads/brand-d/mustela_logo.png', // Add your Mustela logo URL here
-  // },
-  // {
-  //   id: 'brand-k',
-  //   name: 'Mustela',
-  //   description: 'Beauty Cosmetics',
-  //   color: '#1f3a93',
-  //   logo: '/uploads/brand-d/mustela_logo.png', // Add your Mustela logo URL here
-  // },
-  // {
-  //   id: 'brand-l',
-  //   name: 'Mustela',
-  //   description: 'Beauty Cosmetics',
-  //   color: '#1f3a93',
-  //   logo: '/uploads/brand-d/mustela_logo.png', // Add your Mustela logo URL here
-  // }
+  },
+  {
+    id: 'brand-j',
+    name: 'Pigeon',
+    description: 'Baby and Adult Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-j/pigeon_logo.png',
+  },
+  {
+    id: 'brand-k',
+    name: 'Fixderma',
+    description: 'Skincare',
+    color: '#1f3a93',
+    logo: '/uploads/brand-k/fixderma_logo.png', 
+  },
+  {
+    id: 'brand-l',
+    name: 'Mother Sparsh',
+    description: 'Baby Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-l/mother_sparsh_logo.jpg', // Add your Mustela logo URL here
+  },
+    {
+    id: 'brand-m',
+    name: 'Minimalist',
+    description: 'Derma Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-m/minimalist_logo.png', // Add your Mustela logo URL here
+  },
 ]
 
 export const defaultFiles: Record<string, CatalogFile[]> = {
@@ -311,8 +318,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-h-1',
       brandId: 'brand-h',
       type: 'pdf',
-      name: 'Kriiddaank Catalogue 2024-25-2_240419_180050.pdf',
-      url: '/uploads/brand-h/Kriiddaank Catalogue 2024-25-2_240419_180050.pdf',
+      name: 'abc.pdf',
+      url: '/uploads/brand-h/abc.pdf',
     },
     {
       id: 'excel-h-1',
@@ -351,74 +358,97 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       name: 'Product Images',
       url: '/uploads/brand-i/gallery.zip',
     },
-  ]
-  //   'brand-j': [
-  //   {
-  //     id: 'pdf-j-1',
-  //     brandId: 'brand-j',
-  //     type: 'pdf',
-  //     name: '',
-  //     url: '/uploads/brand-j/',
-  //   },
-  //   {
-  //     id: 'excel-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'excel',
-  //     name: 'Product Specifications',
-  //     url: '/uploads/brand-j/specs.xlsx',
-  //   },
-  //   {
-  //     id: 'gallery-d-1',
-  //     brandId: 'brand-j',
-  //     type: 'gallery',
-  //     name: 'Product Images',
-  //     url: '/uploads/brand-j/gallery.zip',
-  //   },
-  // ],
-  //   'brand-k': [
-  //   {
-  //     id: 'pdf-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'pdf',
-  //     name: 'Mustela- Catalogue.pdf',
-  //     url: '/uploads/brand-d/Mustela- Catalogue.pdf',
-  //   },
-  //   {
-  //     id: 'excel-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'excel',
-  //     name: 'Product Specifications',
-  //     url: '/uploads/brand-d/specs.xlsx',
-  //   },
-  //   {
-  //     id: 'gallery-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'gallery',
-  //     name: 'Product Images',
-  //     url: '/uploads/brand-d/gallery.zip',
-  //   },
-  // ],
-  //   'brand-l': [
-  //   {
-  //     id: 'pdf-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'pdf',
-  //     name: 'Mustela- Catalogue.pdf',
-  //     url: '/uploads/brand-d/Mustela- Catalogue.pdf',
-  //   },
-  //   {
-  //     id: 'excel-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'excel',
-  //     name: 'Product Specifications',
-  //     url: '/uploads/brand-d/specs.xlsx',
-  //   },
-  //   {
-  //     id: 'gallery-d-1',
-  //     brandId: 'brand-d',
-  //     type: 'gallery',
-  //     name: 'Product Images',
-  //     url: '/uploads/brand-d/gallery.zip',
-  //   },
-  // ],
+  ],
+    'brand-j': [
+    {
+      id: 'pdf-j-1',
+      brandId: 'brand-j',
+      type: 'pdf',
+      name: 'Pigeon Catalogue 2025.pdf',
+      url: '/uploads/brand-j/Pigeon Catalogue 2025.pdf',
+    },
+    {
+      id: 'excel-j-1',
+      brandId: 'brand-j',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-j/specs.xlsx',
+    },
+    {
+      id: 'gallery-j-1',
+      brandId: 'brand-j',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-j/gallery.zip',
+    },
+  ],
+    'brand-k': [
+    {
+      id: 'pdf-k-1',
+      brandId: 'brand-k',
+      type: 'pdf',
+      name: 'DOC-20251011-WA0009..pdf',
+      url: '/uploads/brand-k/DOC-20251011-WA0009..pdf',
+    },
+    {
+      id: 'excel-k-1',
+      brandId: 'brand-k',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-k/specs.xlsx',
+    },
+    {
+      id: 'gallery-k-1',
+      brandId: 'brand-k',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-k/gallery.zip',
+    },
+  ],
+    'brand-l': [
+    {
+      id: 'pdf-l-1',
+      brandId: 'brand-l',
+      type: 'pdf',
+      name: '060825_New Main Brochure (1).pdf',
+      url: '/uploads/brand-l/060825_New Main Brochure (1).pdf',
+    },
+    {
+      id: 'excel-l-1',
+      brandId: 'brand-l',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-l/specs.xlsx',
+    },
+    {
+      id: 'gallery-l-1',
+      brandId: 'brand-l',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-l/gallery.zip',
+    },
+  ],
+    'brand-m': [
+    {
+      id: 'pdf-m-1',
+      brandId: 'brand-m',
+      type: 'pdf',
+      name: 'MINIMALIST PRICE LIST.pdf',
+      url: '/uploads/brand-m/MINIMALIST PRICE LIST.pdf',
+    },
+    {
+      id: 'excel-m-1',
+      brandId: 'brand-m',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-m/specs.xlsx',
+    },
+    {
+      id: 'gallery-m-1',
+      brandId: 'brand-m',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-m/gallery.zip',
+    },
+  ],
 }
