@@ -20,63 +20,63 @@ export const brands: Brand[] = [
     name: 'HealthKart',
     description: 'Health and Wellness',
     color: '#1a1a1a',
-    logo: '/uploads/brand-a/healthkart_logo.png', // Add your HealthKart logo URL here
+    logo: '/uploads/brand-a/healthkart_logo.png', 
   },
   {
     id: 'brand-b',
     name: 'Plix',
     description: 'Beauty and Wellness',
     color: '#2c3e50',
-    logo: '/uploads/brand-b/plix_logo.png', // Add your Plix logo URL here
+    logo: '/uploads/brand-b/plix_logo.png', 
   },
   {
     id: 'brand-c',
     name: 'Fast&Up and Chic Nutrix',
     description: 'Beauty and Wellness',
     color: '#34495e',
-    logo: '/uploads/brand-c/fast_up_logo.webp', // Add your Fast&Up logo URL here
+    logo: '/uploads/brand-c/fast_up_logo.webp', 
   },
   {
     id: 'brand-d',
     name: 'Mustela',
     description: 'Beauty Cosmetics',
     color: '#1f3a93',
-    logo: '/uploads/brand-d/mustela_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-d/foxtale_logo.png', 
   },
   {
     id: 'brand-e',
     name: 'Whimsy',
     description: 'Teenage Beauty Cosmetics',
     color: '#1f3a93',
-    logo: '/uploads/brand-e/whimsy_logo.jpeg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-e/whimsy_logo.jpeg', 
   },
   {
     id: 'brand-f',
     name: 'Mee Mee',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-f/mee_mee_logo.jpeg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-f/mee_mee_logo.jpeg', 
   },
   {
     id: 'brand-g',
     name: 'Skillmatics',
     description: 'STEM Toys',
     color: '#1f3a93',
-    logo: '/uploads/brand-d/skillmatics_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-d/skillmatics_logo.png', 
   },
   {
     id: 'brand-h',
     name: 'Kriiddaank',
     description: 'Disney Toys',
     color: '#1f3a93',
-    logo: '/uploads/brand-h/kriiddaank_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-h/kriiddaank_logo.png', 
   },
   {
     id: 'brand-i',
     name: 'LUVLAP',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-i/luvlap_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-i/luvlap_logo.png', 
   }
   // {
   //   id: 'brand-j',
@@ -212,8 +212,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-d-1',
       brandId: 'brand-d',
       type: 'pdf',
-      name: 'Mustela- Catalogue.pdf',
-      url: '/uploads/brand-d/Mustela- Catalogue.pdf',
+      name: 'V6 - Cataloge - C2C (Compressed).pdf',
+      url: '/uploads/brand-d/V6 - Cataloge - C2C (Compressed).pdf',
     },
     {
       id: 'excel-d-1',
