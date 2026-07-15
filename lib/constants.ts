@@ -62,7 +62,7 @@ export const brands: Brand[] = [
     name: 'Ustraa',
     description: 'Men Grooming',
     color: '#1f3a93',
-    logo: '/uploads/brand-d/ustraa_logo.jpeg', 
+    logo: '/uploads/brand-d/ustraa_logo.png', 
   },
   {
     id: 'brand-h',
