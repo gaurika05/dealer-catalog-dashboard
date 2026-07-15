@@ -139,21 +139,21 @@ export const brands: Brand[] = [
     name: 'Cetaphil',
     description: 'Derma Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-m/cetaphil_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-r/cetaphil_logo.png', // Add your Mustela logo URL here
   },
   {
     id: 'brand-s',
     name: 'Slurrp Farm',
     description: 'Baby Food',
     color: '#1f3a93',
-    logo: '/uploads/brand-m/slurrp_farm_logo.jpg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-s/slurrp_farm_logo.jpg', // Add your Mustela logo URL here
   },
   {
     id: 'brand-t',
     name: 'R for Rabbit',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-m/r_for_rabbit_logo.jpeg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-t/r_for_rabbit_logo.jpeg', // Add your Mustela logo URL here
   }
 ]
 
