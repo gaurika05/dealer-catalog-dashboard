@@ -105,7 +105,7 @@ export const brands: Brand[] = [
     description: 'Derma Care',
     color: '#1f3a93',
     logo: '/uploads/brand-m/minimalist_logo.png', // Add your Mustela logo URL here
-  },
+  }
 ]
 
 export const defaultFiles: Record<string, CatalogFile[]> = {
@@ -450,5 +450,5 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       name: 'Product Images',
       url: '/uploads/brand-m/gallery.zip',
     },
-  ],
+  ]
 }
