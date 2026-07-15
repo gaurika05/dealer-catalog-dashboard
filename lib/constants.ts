@@ -38,7 +38,7 @@ export const brands: Brand[] = [
   },
   {
     id: 'brand-d',
-    name: 'Mustela',
+    name: 'Foxtale',
     description: 'Beauty Cosmetics',
     color: '#1f3a93',
     logo: '/uploads/brand-d/foxtale_logo.png', 
@@ -59,10 +59,10 @@ export const brands: Brand[] = [
   },
   {
     id: 'brand-g',
-    name: 'Skillmatics',
-    description: 'STEM Toys',
+    name: 'Ustraa',
+    description: 'Men Grooming',
     color: '#1f3a93',
-    logo: '/uploads/brand-d/skillmatics_logo.png', 
+    logo: '/uploads/brand-d/ustraa_logo.jpeg', 
   },
   {
     id: 'brand-h',
@@ -281,8 +281,8 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       id: 'pdf-g-1',
       brandId: 'brand-g',
       type: 'pdf',
-      name: 'a_bc.pdf',
-      url: '/uploads/brand-g/abc.pdf',
+      name: 'Ustraa Catalog 2025.pdf',
+      url: '/uploads/brand-g/Ustraa Catalog 2025.pdf',
     },
     {
       id: 'excel-g-1',
