@@ -122,7 +122,7 @@ export const brands: Brand[] = [
   },
   {
     id: 'brand-p',
-    name: '',
+    name: 'Chicco',
     description: 'Baby Care',
     color: '#1f3a93',
     logo: '/uploads/brand-p/chicco_logo.png', // Add your Mustela logo URL here
