@@ -216,6 +216,13 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       url: '/uploads/brand-d/V6 - Cataloge - C2C (Compressed).pdf',
     },
     {
+      id: 'pdf-d-2',
+      brandId: 'brand-d',
+      type: 'pdf',
+      name: 'Product Cataloge - 13 Nov 24.pdf',
+      url: '/uploads/brand-d/Product Cataloge - 13 Nov 24.pdf'
+    },
+    {
       id: 'excel-d-1',
       brandId: 'brand-d',
       type: 'excel',
