@@ -133,6 +133,27 @@ export const brands: Brand[] = [
     description: 'Derma Care',
     color: '#1f3a93',
     logo: '/uploads/brand-q/bioderma_logo.png', // Add your Mustela logo URL here
+  },
+  {
+    id: 'brand-r',
+    name: 'Cetaphil',
+    description: 'Derma Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-m/cetaphil_logo.png', // Add your Mustela logo URL here
+  },
+  {
+    id: 'brand-s',
+    name: 'Slurrp Farm',
+    description: 'Baby Food',
+    color: '#1f3a93',
+    logo: '/uploads/brand-m/slurrp_farm_logo.jpg', // Add your Mustela logo URL here
+  },
+  {
+    id: 'brand-t',
+    name: 'R for Rabbit',
+    description: 'Baby Care',
+    color: '#1f3a93',
+    logo: '/uploads/brand-m/r_for_rabbit_logo.jpeg', // Add your Mustela logo URL here
   }
 ]
 
@@ -975,6 +996,103 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       type: 'gallery',
       name: 'Product Images',
       url: '/uploads/brand-q/gallery.zip',
+    },
+  ],
+    'brand-r': [
+    {
+      id: 'pdf-r-1',
+      brandId: 'brand-r',
+      type: 'pdf',
+      name: 'Flip Booklet.pdf',
+      url: '/uploads/brand-r/Flip Booklet.pdf',
+    },
+    {
+      id: 'excel-r-1',
+      brandId: 'brand-r',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-r/specs.xlsx',
+    },
+    {
+      id: 'gallery-r-1',
+      brandId: 'brand-r',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-r/gallery.zip',
+    },
+  ],
+    'brand-s': [
+    {
+      id: 'pdf-s-1',
+      brandId: 'brand-s',
+      type: 'pdf',
+      name: 'Product Catalogue_March 24.pdf',
+      url: '/uploads/brand-s/Product Catalogue_March 24.pdf',
+    },
+    {
+      id: 'excel-s-1',
+      brandId: 'brand-s',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-s/specs.xlsx',
+    },
+    {
+      id: 'gallery-s-1',
+      brandId: 'brand-s',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-s/gallery.zip',
+    },
+  ],
+    'brand-t': [
+    {
+      id: 'pdf-t-1',
+      brandId: 'brand-t',
+      type: 'pdf',
+      name: 'R for Rabbit Brand Feeding Catalog 10.02.2026.pdf',
+      url: '/uploads/brand-t/R for Rabbit Brand Feeding Catalog 10.02.2026.pdf',
+    },
+    {
+      id: 'pdf-t-2',
+      brandId: 'brand-t',
+      type: 'pdf',
+      name: 'R for Rabbit Brand Main Catalog 10.02.2026.pdf',
+      url: '/uploads/brand-t/R for Rabbit Brand Main Catalog 10.02.2026.pdf',
+    },
+    {
+      id: 'pdf-t-3',
+      brandId: 'brand-t',
+      type: 'pdf',
+      name: 'R for Rabbit Brand MRP Catalog 10.02.2026.pdf',
+      url: '/uploads/brand-t/R for Rabbit Brand MRP Catalog 10.02.2026.pdf',
+    },
+    {
+      id: 'pdf-t-4',
+      brandId: 'brand-t',
+      type: 'pdf',
+      name: 'R for Rabbit Brand Orapple Catalog 10.02.2026.pdf',
+      url: '/uploads/brand-t/R for Rabbit Brand Orapple Catalog 10.02.2026.pdf',
+    },
+    {
+      id: 'pdf-t-5',
+      brandId: 'brand-t',
+      type: 'pdf',
+      name: 'R for Rabbit Brand Ride On Catalog 10.02.2026.pdf',
+      url: '/uploads/brand-t/R for Rabbit Brand Ride On Catalog 10.02.2026.pdf',
+    },
+    {
+      id: 'excel-t-1',
+      brandId: 'brand-t',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '/uploads/brand-t/specs.xlsx',
+    },
+    {
+      id: 'gallery-t-1',
+      brandId: 'brand-t',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '/uploads/brand-t/gallery.zip',
     },
   ]
 }
