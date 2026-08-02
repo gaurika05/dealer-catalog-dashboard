@@ -1,7 +1,9 @@
 'use client'
 
 import { CatalogFile } from '@/lib/constants'
-import { FilePreviewCard } from './FilePreviewCard'
+import { PDFPreviewCard } from './PDFPreviewCard'
+import { ExcelPreviewCard } from './ExcelPreviewCard'
+import { ImageGalleryCarousel } from './ImageGalleryCarousel'
 
 interface FilePreviewSectionProps {
   files: CatalogFile[]
@@ -48,7 +50,7 @@ export function FilePreviewSection({
   )
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <div>
         <h2 className="text-lg font-light tracking-tight">Resources</h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -61,7 +63,7 @@ export function FilePreviewSection({
         const typeInfo = FILE_TYPE_INFO[fileType]
 
         return (
-          <div key={fileType} className="space-y-3">
+          <div key={fileType} className="space-y-4">
             <div className="border-b border-border/40 pb-3">
               <h3 className="text-base font-light tracking-tight">
                 {typeInfo.label}
@@ -71,18 +73,43 @@ export function FilePreviewSection({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {typeFiles.map((file) => (
-                <FilePreviewCard
-                  key={file.id}
-                  file={file}
-                  uploadedUrl={uploadedUrls[file.id]}
-                  onFileUpload={
-                    onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
-                  }
-                />
-              ))}
-            </div>
+            {fileType === 'pdf' && (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {typeFiles.map((file) => (
+                  <PDFPreviewCard
+                    key={file.id}
+                    file={file}
+                    uploadedUrl={uploadedUrls[file.id]}
+                    onFileUpload={
+                      onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
+                    }
+                  />
+                ))}
+              </div>
+            )}
+
+            {fileType === 'excel' && (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {typeFiles.map((file) => (
+                  <ExcelPreviewCard
+                    key={file.id}
+                    file={file}
+                    uploadedUrl={uploadedUrls[file.id]}
+                    onFileUpload={
+                      onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
+                    }
+                  />
+                ))}
+              </div>
+            )}
+
+            {fileType === 'gallery' && (
+              <ImageGalleryCarousel
+                files={typeFiles}
+                uploadedUrls={uploadedUrls}
+                onFileUpload={onFileUpload}
+              />
+            )}
           </div>
         )
       })}
