@@ -92,17 +92,22 @@ export function ExcelPreviewCard({
     }
   }
 
-  // Simple grid preview representation
+  // Grid preview with sample data
   const renderGridPreview = () => {
+    const sampleData = [
+      ['Product', 'Price', 'Stock'],
+      ['Item A', '$10.99', '150'],
+      ['Item B', '$24.50', '89'],
+    ]
     return (
-      <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 p-3 rounded-md w-full">
-        <div className="grid grid-cols-3 gap-1">
-          {Array.from({ length: 9 }).map((_, i) => (
+      <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 p-2 rounded-md w-full text-xs">
+        <div className="grid grid-cols-3 gap-0.5">
+          {sampleData.flat().map((cell, i) => (
             <div
               key={i}
-              className="aspect-square bg-foreground/5 rounded border border-foreground/10 flex items-center justify-center"
+              className="bg-foreground/5 border border-foreground/10 p-1 rounded text-center text-xs line-clamp-1 font-medium text-foreground/60"
             >
-              <div className="w-full h-full bg-gradient-to-br from-foreground/20 to-foreground/10 rounded" />
+              {cell}
             </div>
           ))}
         </div>
@@ -122,7 +127,7 @@ export function ExcelPreviewCard({
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      <div className="aspect-[3/4] flex flex-col items-center justify-center p-4">
+      <div className="h-52 flex flex-col items-center justify-center p-3">
         {!hasFile ? (
           // Empty State
           <div className="text-center space-y-2">
@@ -161,29 +166,30 @@ export function ExcelPreviewCard({
             </div>
           </div>
         ) : (
-          // File Present State
-          <div className="space-y-3 w-full h-full flex flex-col justify-between">
-            {renderGridPreview()}
-            <div className="text-center space-y-1">
-              <p className="text-xs font-medium text-foreground/70 truncate px-2">
+          // File Present State with Grid Preview
+          <div className="space-y-2 w-full h-full flex flex-col justify-between">
+            <div className="flex-1 flex items-center justify-center w-full">
+              {renderGridPreview()}
+            </div>
+            <div className="text-center space-y-0.5">
+              <p className="text-xs font-medium text-foreground/70 truncate px-2 line-clamp-1">
                 {file.name}
               </p>
-              <p className="text-xs text-muted-foreground">Spreadsheet</p>
             </div>
-            <div className="flex gap-2 w-full">
+            <div className="flex gap-1.5 w-full">
               <button
                 onClick={handleViewFile}
-                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1.5 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
+                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
               >
                 <Eye className="h-3 w-3" />
-                View
+                <span className="hidden sm:inline">View</span>
               </button>
               <button
                 onClick={handleDownloadFile}
-                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1.5 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
+                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
               >
                 <Download className="h-3 w-3" />
-                Download
+                <span className="hidden sm:inline">Download</span>
               </button>
             </div>
           </div>

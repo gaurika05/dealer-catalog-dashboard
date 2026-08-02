@@ -44,10 +44,11 @@ export function FilePreviewSection({
     {} as Record<string, CatalogFile[]>
   )
 
-  // Sort file types for consistent display
-  const sortedTypes = (['pdf', 'excel', 'gallery'] as const).filter(
-    (type) => groupedFiles[type]
-  )
+  // Only show types that have files with URLs (filter out empty files)
+  const sortedTypes = (['pdf', 'excel', 'gallery'] as const).filter((type) => {
+    const filesOfType = groupedFiles[type] || []
+    return filesOfType.some((f) => f.url || uploadedUrls[f.id])
+  })
 
   return (
     <div className="space-y-12">

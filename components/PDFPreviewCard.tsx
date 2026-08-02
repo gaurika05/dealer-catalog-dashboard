@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import { CatalogFile } from '@/lib/constants'
 import { FileText, Download, Eye, AlertCircle } from 'lucide-react'
 import { useEditor } from '@/lib/context/EditorContext'
@@ -101,7 +102,7 @@ export function PDFPreviewCard({
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      <div className="aspect-[3/4] flex flex-col items-center justify-center p-4">
+      <div className="h-52 flex flex-col items-center justify-center p-3">
         {!hasFile ? (
           // Empty State
           <div className="text-center space-y-2">
@@ -140,31 +141,44 @@ export function PDFPreviewCard({
             </div>
           </div>
         ) : (
-          // File Present State
-          <div className="space-y-3 w-full h-full flex flex-col items-center justify-center">
-            <div className="rounded-md bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950/30 dark:to-orange-950/30 p-3 w-full flex items-center justify-center">
-              <FileText className="h-8 w-8 text-red-600 dark:text-red-400" />
+          // File Present State with PDF Preview
+          <div className="space-y-2 w-full h-full flex flex-col justify-between">
+            <div className="flex-1 relative bg-gradient-to-b from-gray-100 to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-md overflow-hidden border border-border/40 flex items-center justify-center min-h-24">
+              {uploadedUrl ? (
+                <div className="relative w-full h-full">
+                  <img
+                    src={uploadedUrl}
+                    alt={file.name}
+                    className="w-full h-full object-cover"
+                    style={{ maxHeight: '120px', objectFit: 'cover' }}
+                  />
+                </div>
+              ) : (
+                <div className="text-center space-y-1">
+                  <FileText className="h-8 w-8 text-foreground/30 mx-auto" />
+                  <p className="text-xs text-muted-foreground">PDF Preview</p>
+                </div>
+              )}
             </div>
-            <div className="text-center space-y-1 flex-1 flex flex-col justify-center">
-              <p className="text-xs font-medium text-foreground/70 truncate px-2">
+            <div className="text-center space-y-1">
+              <p className="text-xs font-medium text-foreground/70 truncate px-2 line-clamp-1">
                 {file.name}
               </p>
-              <p className="text-xs text-muted-foreground">PDF Document</p>
             </div>
-            <div className="flex gap-2 w-full pt-2">
+            <div className="flex gap-1.5 w-full">
               <button
                 onClick={handleViewFile}
-                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1.5 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
+                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
               >
                 <Eye className="h-3 w-3" />
-                View
+                <span className="hidden sm:inline">View</span>
               </button>
               <button
                 onClick={handleDownloadFile}
-                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1.5 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
+                className="flex-1 flex items-center justify-center gap-1 rounded-md bg-foreground/10 px-2 py-1 text-xs font-medium text-foreground/70 transition-all hover:bg-foreground/20"
               >
                 <Download className="h-3 w-3" />
-                Download
+                <span className="hidden sm:inline">Download</span>
               </button>
             </div>
           </div>
