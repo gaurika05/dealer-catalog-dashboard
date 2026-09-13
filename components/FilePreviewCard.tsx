@@ -1,22 +1,14 @@
 'use client'
 
-import { useState, useRef } from 'react'
 import { CatalogFile } from '@/lib/constants'
 import { FileText, Sheet, Images, Download, Eye } from 'lucide-react'
-import { useEditor } from '@/lib/context/EditorContext'
 
 interface FilePreviewCardProps {
   file: CatalogFile
-  onFileUpload?: (file: File) => void
-  uploadedUrl?: string
 }
 
-export function FilePreviewCard({ file, onFileUpload, uploadedUrl }: FilePreviewCardProps) {
-  const { isEditorMode } = useEditor()
-  const [isDragging, setIsDragging] = useState(false)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [uploadProgress, setUploadProgress] = useState(0)
-  const [isUploading, setIsUploading] = useState(false)
+export function FilePreviewCard({ file }: FilePreviewCardProps) {
+  const hasFile = file.url
 
   const getIcon = () => {
     switch (file.type) {
@@ -44,70 +36,16 @@ export function FilePreviewCard({ file, onFileUpload, uploadedUrl }: FilePreview
     }
   }
 
-  const handleDragOver = (e: React.DragEvent) => {
-    if (!isEditorMode) return
-    e.preventDefault()
-    setIsDragging(true)
-  }
-
-  const handleDragLeave = () => {
-    setIsDragging(false)
-  }
-
-  const handleDrop = (e: React.DragEvent) => {
-    if (!isEditorMode) return
-    e.preventDefault()
-    setIsDragging(false)
-
-    const droppedFiles = e.dataTransfer.files
-    if (droppedFiles.length > 0) {
-      handleFileSelect(droppedFiles[0])
-    }
-  }
-
-  const handleFileSelect = async (selectedFile: File) => {
-    setIsUploading(true)
-    setUploadProgress(0)
-
-    try {
-      // Simulate file upload with progress
-      for (let i = 0; i <= 100; i += 10) {
-        await new Promise((resolve) => setTimeout(resolve, 50))
-        setUploadProgress(i)
-      }
-
-      if (onFileUpload) {
-        onFileUpload(selectedFile)
-      }
-    } catch (error) {
-      console.error('Upload error:', error)
-    } finally {
-      setIsUploading(false)
-      setUploadProgress(0)
-    }
-  }
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFiles = e.target.files
-    if (selectedFiles && selectedFiles.length > 0) {
-      handleFileSelect(selectedFiles[0])
-    }
-  }
-
-  const hasFile = file.url || uploadedUrl
-
   const handleViewFile = () => {
-    const fileUrl = uploadedUrl || file.url
-    if (fileUrl) {
-      window.open(fileUrl, '_blank')
+    if (file.url) {
+      window.open(file.url, '_blank')
     }
   }
 
   const handleDownloadFile = () => {
-    const fileUrl = uploadedUrl || file.url
-    if (fileUrl) {
+    if (file.url) {
       const a = document.createElement('a')
-      a.href = fileUrl
+      a.href = file.url
       a.download = file.name || 'download'
       document.body.appendChild(a)
       a.click()
@@ -120,14 +58,8 @@ export function FilePreviewCard({ file, onFileUpload, uploadedUrl }: FilePreview
       className={`group relative h-48 overflow-hidden rounded-lg border-2 transition-all duration-300 ${
         hasFile
           ? 'border-foreground/20 bg-card'
-          : isDragging
-            ? 'border-foreground/50 border-solid bg-foreground/5'
-            : 'border-dashed border-border/40 hover:border-foreground/30'
-      } ${isEditorMode && !hasFile ? 'cursor-pointer hover:bg-foreground/2' : ''}`}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-      onClick={() => isEditorMode && !hasFile && fileInputRef.current?.click()}
+          : 'border-dashed border-border/20 bg-foreground/2'
+      }`}
     >
       {/* Background */}
       <div className="absolute inset-0 bg-card" />
@@ -149,23 +81,8 @@ export function FilePreviewCard({ file, onFileUpload, uploadedUrl }: FilePreview
           <p className="text-xs text-muted-foreground">{getFileTypeLabel()}</p>
         </div>
 
-        {/* Upload Progress */}
-        {isUploading && (
-          <div className="w-full max-w-20">
-            <div className="h-1 overflow-hidden rounded-full bg-foreground/10">
-              <div
-                className="h-full bg-foreground/40 transition-all duration-300"
-                style={{ width: `${uploadProgress}%` }}
-              />
-            </div>
-            <p className="mt-1 text-center text-xs text-foreground/50">
-              {uploadProgress}%
-            </p>
-          </div>
-        )}
-
         {/* File uploaded - show buttons */}
-        {hasFile && !isUploading && (
+        {hasFile && (
           <div className="flex gap-2">
             <button
               onClick={handleViewFile}
@@ -183,31 +100,7 @@ export function FilePreviewCard({ file, onFileUpload, uploadedUrl }: FilePreview
             </button>
           </div>
         )}
-
-        {/* Upload hint (editor mode, no file) */}
-        {isEditorMode && !hasFile && !isUploading && (
-          <p className="text-xs text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Drag & drop or click to upload
-          </p>
-        )}
       </div>
-
-      {/* Hidden file input */}
-      {isEditorMode && (
-        <input
-          ref={fileInputRef}
-          type="file"
-          className="hidden"
-          onChange={handleInputChange}
-          accept={
-            file.type === 'pdf'
-              ? '.pdf'
-              : file.type === 'excel'
-                ? '.xlsx,.xls'
-                : '.jpg,.jpeg,.png,.gif,.webp'
-          }
-        />
-      )}
     </div>
   )
 }

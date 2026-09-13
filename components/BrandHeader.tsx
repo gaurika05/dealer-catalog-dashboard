@@ -12,7 +12,7 @@ interface BrandHeaderProps {
 export function BrandHeader({ brand }: BrandHeaderProps) {
   return (
     <div className="border-b border-border/40 bg-card/50">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
         {/* Back button */}
         <Link
           href="/"
@@ -25,7 +25,7 @@ export function BrandHeader({ brand }: BrandHeaderProps) {
         {/* Brand info */}
         <div className="flex items-start gap-6">
           {/* Brand logo or fallback colored box */}
-          <div className="relative hidden h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl opacity-80 sm:block">
+          <div className="relative hidden h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl opacity-80 sm:block ring-2 ring-border/20">
             {brand.logo ? (
               <Image
                 src={brand.logo}
@@ -55,6 +55,14 @@ export function BrandHeader({ brand }: BrandHeaderProps) {
             <p className="mt-3 text-base font-light text-muted-foreground md:text-lg">
               {brand.description}
             </p>
+            <div className="mt-4 flex gap-2">
+              <span className="inline-flex items-center rounded-full bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
+                Premium Partner
+              </span>
+              <span className="inline-flex items-center rounded-full bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
+                Dealer Catalog
+              </span>
+            </div>
           </div>
         </div>
       </div>

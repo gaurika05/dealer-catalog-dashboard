@@ -10,11 +10,31 @@ export default function Page() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="space-y-4 text-center">
             <h1 className="text-4xl font-light tracking-tight sm:text-5xl md:text-6xl">
-              Premium Brand Catalogs
+              GAYATRI ENTERPRISES
             </h1>
             <p className="mx-auto max-w-2xl text-base font-light text-muted-foreground sm:text-lg">
               Access comprehensive catalogs, specifications, and product galleries from our premium brand partners
             </p>
+            <div className="flex justify-center gap-4 pt-4">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="h-8 w-8 rounded-lg bg-foreground/10 flex items-center justify-center">
+                  <span className="text-foreground/60">📄</span>
+                </div>
+                <span>PDF Catalogs</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="h-8 w-8 rounded-lg bg-foreground/10 flex items-center justify-center">
+                  <span className="text-foreground/60">📊</span>
+                </div>
+                <span>Excel Specs</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="h-8 w-8 rounded-lg bg-foreground/10 flex items-center justify-center">
+                  <span className="text-foreground/60">🖼️</span>
+                </div>
+                <span>Image Galleries</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

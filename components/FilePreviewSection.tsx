@@ -7,8 +7,6 @@ import { ImageGalleryCarousel } from './ImageGalleryCarousel'
 
 interface FilePreviewSectionProps {
   files: CatalogFile[]
-  onFileUpload?: (fileId: string, file: File) => void
-  uploadedUrls?: Record<string, string>
 }
 
 const FILE_TYPE_INFO: Record<string, { label: string; description: string }> =
@@ -29,8 +27,6 @@ const FILE_TYPE_INFO: Record<string, { label: string; description: string }> =
 
 export function FilePreviewSection({
   files,
-  onFileUpload,
-  uploadedUrls = {},
 }: FilePreviewSectionProps) {
   // Group files by type
   const groupedFiles = files.reduce(
@@ -44,17 +40,17 @@ export function FilePreviewSection({
     {} as Record<string, CatalogFile[]>
   )
 
-  // Only show types that have files with URLs (filter out empty files)
+  // Only show types that have files with URLs
   const sortedTypes = (['pdf', 'excel', 'gallery'] as const).filter((type) => {
     const filesOfType = groupedFiles[type] || []
-    return filesOfType.some((f) => f.url || uploadedUrls[f.id])
+    return filesOfType.some((f) => f.url)
   })
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-20">
       <div>
-        <h2 className="text-lg font-light tracking-tight">Resources</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h2 className="text-2xl font-light tracking-tight">Resources</h2>
+        <p className="mt-2 text-base text-muted-foreground">
           Download catalogs, specifications, and product images
         </p>
       </div>
@@ -64,41 +60,38 @@ export function FilePreviewSection({
         const typeInfo = FILE_TYPE_INFO[fileType]
 
         return (
-          <div key={fileType} className="space-y-4">
-            <div className="border-b border-border/40 pb-3">
-              <h3 className="text-base font-light tracking-tight">
-                {typeInfo.label}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {typeInfo.description}
-              </p>
+          <div key={fileType} className="space-y-6">
+            <div className="border-b border-border/40 pb-4 flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-light tracking-tight">
+                  {typeInfo.label}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {typeInfo.description}
+                </p>
+              </div>
+              <div className="text-sm font-medium text-muted-foreground bg-foreground/5 px-3 py-1.5 rounded-full">
+                {typeFiles.filter((f) => f.url).length} {typeFiles.filter((f) => f.url).length === 1 ? 'file' : 'files'}
+              </div>
             </div>
 
             {fileType === 'pdf' && (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
                 {typeFiles.map((file) => (
                   <PDFPreviewCard
                     key={file.id}
                     file={file}
-                    uploadedUrl={uploadedUrls[file.id]}
-                    onFileUpload={
-                      onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
-                    }
                   />
                 ))}
               </div>
             )}
 
             {fileType === 'excel' && (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
                 {typeFiles.map((file) => (
                   <ExcelPreviewCard
                     key={file.id}
                     file={file}
-                    uploadedUrl={uploadedUrls[file.id]}
-                    onFileUpload={
-                      onFileUpload ? (f) => onFileUpload(file.id, f) : undefined
-                    }
                   />
                 ))}
               </div>
@@ -107,8 +100,6 @@ export function FilePreviewSection({
             {fileType === 'gallery' && (
               <ImageGalleryCarousel
                 files={typeFiles}
-                uploadedUrls={uploadedUrls}
-                onFileUpload={onFileUpload}
               />
             )}
           </div>

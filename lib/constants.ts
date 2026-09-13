@@ -34,49 +34,49 @@ export const brands: Brand[] = [
     name: 'Fast&Up and Chic Nutrix',
     description: 'Beauty and Wellness',
     color: '#34495e',
-    logo: '/uploads/brand-c/fast_up_logo.webp', 
+    logo: '/uploads/brand-c/fast_up_logo.webp',
   },
   {
     id: 'brand-d',
     name: 'Foxtale',
     description: 'Beauty Cosmetics',
     color: '#1f3a93',
-    logo: '/uploads/brand-d/foxtale_logo.png', 
+    logo: '/uploads/brand-d/foxtale_logo.png',
   },
   {
     id: 'brand-e',
     name: 'Whimsy',
     description: 'Teenage Beauty Cosmetics',
     color: '#1f3a93',
-    logo: '/uploads/brand-e/whimsy_logo.jpeg', 
+    logo: '/uploads/brand-e/whimsy_logo.jpeg',
   },
   {
     id: 'brand-f',
     name: 'Mee Mee',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-f/mee_mee_logo.jpeg', 
+    logo: '/uploads/brand-f/mee_mee_logo.jpeg',
   },
   {
     id: 'brand-g',
     name: 'Ustraa',
     description: 'Men Grooming',
     color: '#1f3a93',
-    logo: '/uploads/brand-g/ustraa_logo.png', 
+    logo: '/uploads/brand-g/ustraa_logo.png',
   },
   {
     id: 'brand-h',
     name: 'Skillmatics',
     description: 'STEM Toys',
     color: '#1f3a93',
-    logo: '/uploads/brand-h/skillmatics_logo.png', 
+    logo: '/uploads/brand-h/skillmatics_logo.png',
   },
   {
     id: 'brand-i',
     name: 'LUVLAP',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-i/luvlap_logo.png', 
+    logo: '/uploads/brand-i/luvlap_logo.png',
   },
   {
     id: 'brand-j',
@@ -90,70 +90,77 @@ export const brands: Brand[] = [
     name: 'Fixderma',
     description: 'Skincare',
     color: '#1f3a93',
-    logo: '/uploads/brand-k/fixderma_logo.png', 
+    logo: '/uploads/brand-k/fixderma_logo.png',
   },
   {
     id: 'brand-l',
     name: 'Mother Sparsh',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-l/mother_sparsh_logo.jpg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-l/mother_sparsh_logo.jpg',
   },
   {
     id: 'brand-m',
     name: 'Minimalist',
     description: 'Derma Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-m/minimalist_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-m/minimalist_logo.png',
   },
   {
     id: 'brand-n',
     name: 'VLCC',
     description: 'Beauty Wellness',
     color: '#1f3a93',
-    logo: '/uploads/brand-n/vlcc_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-n/vlcc_logo.png',
   },
   {
     id: 'brand-o',
     name: 'Philips Avent',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-o/philips_avent_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-o/philips_avent_logo.png',
   },
   {
     id: 'brand-p',
     name: 'Chicco',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-p/chicco_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-p/chicco_logo.png',
   },
   {
     id: 'brand-q',
     name: 'Bioderma',
     description: 'Derma Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-q/bioderma_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-q/bioderma_logo.png',
   },
   {
     id: 'brand-r',
     name: 'Cetaphil',
     description: 'Derma Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-r/cetaphil_logo.png', // Add your Mustela logo URL here
+    logo: '/uploads/brand-r/cetaphil_logo.png',
   },
   {
     id: 'brand-s',
     name: 'Slurrp Farm',
     description: 'Baby Food',
     color: '#1f3a93',
-    logo: '/uploads/brand-s/slurrp_farm_logo.jpg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-s/slurrp_farm_logo.jpg',
   },
   {
     id: 'brand-t',
     name: 'R for Rabbit',
     description: 'Baby Care',
     color: '#1f3a93',
-    logo: '/uploads/brand-t/r_for_rabbit_logo.jpeg', // Add your Mustela logo URL here
+    logo: '/uploads/brand-t/r_for_rabbit_logo.jpeg',
+  },
+  {
+    id: 'brand-u',
+    name: 'GNC',
+    description: 'Health and Wellness',
+    color: '#1a1a1a',
+    logo: '/uploads/brand-u/gnc_logo.png', 
   }
 ]
 
@@ -189,7 +196,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-a',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-a/specs.xlsx',
+      url: '',
     },
     // Uncomment to add more Excel files:
     // {
@@ -206,7 +213,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-a',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-a/gallery.zip',
+      url: '',
     },
     // Uncomment to add more image files:
     // {
@@ -230,14 +237,14 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-b',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-b/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-b-1',
       brandId: 'brand-b',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-b/gallery.zip',
+      url: '',
     },
   ],
   'brand-c': [
@@ -253,14 +260,14 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-c',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-c/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-c-1',
       brandId: 'brand-c',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-c/gallery.zip',
+      url: '',
     },
   ],
   'brand-d': [
@@ -276,21 +283,21 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-d',
       type: 'pdf',
       name: 'Product Cataloge - 13 Nov 24.pdf',
-      url: '/uploads/brand-d/Product Cataloge - 13 Nov 24.pdf'
+      url: '/uploads/brand-d/Product Cataloge - 13 Nov 24.pdf',
     },
     {
       id: 'excel-d-1',
       brandId: 'brand-d',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-d/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-d-1',
       brandId: 'brand-d',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-d/gallery.zip',
+      url: '',
     },
   ],
   'brand-e': [
@@ -313,10 +320,10 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-e',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-e/gallery.zip',
+      url: '',
     },
   ],
-    'brand-f': [
+  'brand-f': [
     {
       id: 'pdf-f-1',
       brandId: 'brand-f',
@@ -329,7 +336,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-f',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-f/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-f-1',
@@ -682,7 +689,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       url: '/uploads/brand-f/WhatsApp Image 2026-07-15 at 21.56.00.jpeg',
     },
   ],
-    'brand-g': [
+  'brand-g': [
     {
       id: 'pdf-g-1',
       brandId: 'brand-g',
@@ -695,40 +702,40 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-g',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-g/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-g-1',
       brandId: 'brand-g',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-g/gallery.zip',
+      url: '',
     },
   ],
-    'brand-h': [
+  'brand-h': [
     {
       id: 'pdf-h-1',
       brandId: 'brand-h',
       type: 'pdf',
-      name: 'abc.pdf',
-      url: '/uploads/brand-h/abc.pdf',
+      name: 'India Catalog_Combined.pdf',
+      url: '/uploads/brand-h/India Catalog_Combined.pdf',
     },
     {
       id: 'excel-h-1',
       brandId: 'brand-h',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-h/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-h-1',
       brandId: 'brand-h',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-h/gallery.zip',
+      url: '',
     },
   ],
-    'brand-i': [
+  'brand-i': [
     {
       id: 'pdf-i-1',
       brandId: 'brand-i',
@@ -741,17 +748,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-i',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-i/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-i-1',
       brandId: 'brand-i',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-i/gallery.zip',
+      url: '',
     },
   ],
-    'brand-j': [
+  'brand-j': [
     {
       id: 'pdf-j-1',
       brandId: 'brand-j',
@@ -764,17 +771,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-j',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-j/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-j-1',
       brandId: 'brand-j',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-j/gallery.zip',
+      url: '',
     },
   ],
-    'brand-k': [
+  'brand-k': [
     {
       id: 'pdf-k-1',
       brandId: 'brand-k',
@@ -787,17 +794,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-k',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-k/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-k-1',
       brandId: 'brand-k',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-k/gallery.zip',
+      url: '',
     },
   ],
-    'brand-l': [
+  'brand-l': [
     {
       id: 'pdf-l-1',
       brandId: 'brand-l',
@@ -810,17 +817,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-l',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-l/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-l-1',
       brandId: 'brand-l',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-l/gallery.zip',
+      url: '',
     },
   ],
-    'brand-m': [
+  'brand-m': [
     {
       id: 'pdf-m-1',
       brandId: 'brand-m',
@@ -840,17 +847,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-m',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-m/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-m-1',
       brandId: 'brand-m',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-m/gallery.zip',
+      url: '',
     },
   ],
-    'brand-n': [
+  'brand-n': [
     {
       id: 'pdf-n-1',
       brandId: 'brand-n',
@@ -863,17 +870,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-n',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-n/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-n-1',
       brandId: 'brand-n',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-n/gallery.zip',
+      url: '',
     },
   ],
-    'brand-o': [
+  'brand-o': [
     {
       id: 'pdf-o-1',
       brandId: 'brand-o',
@@ -886,17 +893,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-o',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-o/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-o-1',
       brandId: 'brand-o',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-o/gallery.zip',
+      url: '',
     },
   ],
-    'brand-p': [
+  'brand-p': [
     {
       id: 'pdf-p-1',
       brandId: 'brand-p',
@@ -923,7 +930,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-p',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-p/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-p-1',
@@ -961,7 +968,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       url: '/uploads/brand-p/WhatsApp Image 2026-01-10 at 20.39.20.jpeg',
     },
   ],
-    'brand-q': [
+  'brand-q': [
     {
       id: 'pdf-q-1',
       brandId: 'brand-q',
@@ -988,17 +995,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-q',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-q/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-q-1',
       brandId: 'brand-q',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-q/gallery.zip',
+      url: '',
     },
   ],
-    'brand-r': [
+  'brand-r': [
     {
       id: 'pdf-r-1',
       brandId: 'brand-r',
@@ -1011,17 +1018,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-r',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-r/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-r-1',
       brandId: 'brand-r',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-r/gallery.zip',
+      url: '',
     },
   ],
-    'brand-s': [
+  'brand-s': [
     {
       id: 'pdf-s-1',
       brandId: 'brand-s',
@@ -1034,17 +1041,17 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-s',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-s/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-s-1',
       brandId: 'brand-s',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-s/gallery.zip',
+      url: '',
     },
   ],
-    'brand-t': [
+  'brand-t': [
     {
       id: 'pdf-t-1',
       brandId: 'brand-t',
@@ -1085,14 +1092,37 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-t',
       type: 'excel',
       name: 'Product Specifications',
-      url: '/uploads/brand-t/specs.xlsx',
+      url: '',
     },
     {
       id: 'gallery-t-1',
       brandId: 'brand-t',
       type: 'gallery',
       name: 'Product Images',
-      url: '/uploads/brand-t/gallery.zip',
+      url: '',
+    },
+  ],
+  'brand-u': [
+    {
+      id: 'pdf-u-1',
+      brandId: 'brand-u',
+      type: 'pdf',
+      name: 'GNC Catalogue.pdf',
+      url: '/uploads/brand-u/GNC-BROCHURE-4Aug2025_Redesign.pdf',
+    },
+    {
+      id: 'excel-u-1',
+      brandId: 'brand-u',
+      type: 'excel',
+      name: 'Product Specifications',
+      url: '',
+    },
+    {
+      id: 'gallery-u-1',
+      brandId: 'brand-u',
+      type: 'gallery',
+      name: 'Product Images',
+      url: '',
     },
   ]
 }
