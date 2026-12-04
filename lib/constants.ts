@@ -351,11 +351,18 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       url: '/uploads/brand-e/Catalog 2026.pdf',
     },
     {
+      id: 'pdf-e-2',
+      brandId: 'brand-e',
+      type: 'pdf',
+      name: 'DBR MASTER-5.pdf',
+      url: '/uploads/brand-e/DBR MASTER-5.pdf',
+    },
+    {
       id: 'excel-e-1',
       brandId: 'brand-e',
       type: 'excel',
-      name: 'DBR MASTER-5.xlsx',
-      url: '/uploads/brand-e/DBR MASTER-5.xlsx',
+      name: 'Product Specifications',
+      url: '',
     },
     {
       id: 'gallery-e-1',
@@ -965,7 +972,7 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
       brandId: 'brand-p',
       type: 'pdf',
       name: 'BT Catalouge - MRP Revised 07.09.2026 Artwork.pdf',
-      url: '/uploads/brand-p/Juvenile Catalogue BT 18.03.2024 Email.pdf',
+      url: 'public/uploads/brand-p/BT Catalouge - MRP Revised 07.09.2026 Artwork.pdf',
     },
     {
       id: 'excel-p-1',
