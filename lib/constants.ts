@@ -1162,6 +1162,13 @@ export const defaultFiles: Record<string, CatalogFile[]> = {
   ],
   'brand-v': [
     {
+      id: 'pdf-v-1',
+      brandId: 'brand-v',
+      type: 'pdf',
+      name: 'Product Booklet_compressed.pdf',
+      url: '/uploads/brand-v/Product Booklet_compressed.pdf',
+    },
+    {
       id: 'pdf-v-2',
       brandId: 'brand-v',
       type: 'pdf',
